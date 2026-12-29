@@ -17,7 +17,7 @@
 
 ## 上傳 GitHub Pages
 
-1. 解壓縮 ZIP。直接雙擊 `index.html` 可先預覽。
+1. 解壓縮 ZIP。直接雙擊 `index.html` 可先預覽版面，但請在 GitHub Pages 的 HTTPS 網址測試 YouTube 播放。
 2. 登入 GitHub，建立新 Repository（例如 `hcu-media`）。
 3. 點選 **Add file → Upload files**，上傳解壓縮後的所有檔案與整個 `assets` 資料夾，確保 `index.html` 在 Repository 根目錄，不是放在另一層資料夾裡。提交（Commit）。
 4. 進入 Repository 的 **Settings → Pages**，在 **Build and deployment** 選擇 **Deploy from a branch**，Branch 選擇 **main**，資料夾選擇 **/(root)**，按 Save。
@@ -31,8 +31,7 @@
 home: { url: "https://www.youtube.com/watch?v=你的影片ID", title: "系所介紹" },
 ```
 
-注意：範例中的「你的影片ID」要改成真實的 11 碼 ID，或貼完整真實 YouTube 網址。也支援 youtu.be、Shorts、embed 網址。影片設定留空時顯示保留位置；設定有效網址後，會出現播放按鈕與 YouTube 外部連結。影片在使用者點擊播放後才載入。
-影像創作頁已設定原簡報第 33 頁提供的 YouTube 連結；其他四頁待補充。請確認影片能公開播放並允許嵌入，若 YouTube 限制嵌入，可用外部連結觀看。
+注意：範例中的「你的影片ID」要改成真實的 11 碼 ID，或貼完整真實 YouTube 網址。也支援 youtu.be、Shorts、embed 網址。本修正版已依你提供的 config.js 設定全部五支影片，並在每頁 HTML 放入獨立 iframe 與 YouTube 外部連結。即使設定檔未載入，預設影片也不會只顯示佔位畫面。有效的 config.js 仍會覆蓋各頁預設影片；空白或不合法網址會保留備援影片，設定 disabled: true 可隱藏影片。請確認影片能公開播放並允許嵌入，若 YouTube 限制嵌入，可用外部連結觀看。
 
 ## 更換圖片
 
@@ -54,6 +53,9 @@ home: { url: "https://www.youtube.com/watch?v=你的影片ID", title: "系所介
 
 ## 最新版說明
 
-- 本 ZIP 對應目前部署的網站第 3 版，包含最新大眾傳播學系 Logo。
+- 本 ZIP 以網站第 3 版為基礎，包含最新大眾傳播學系 Logo，並修正 YouTube 播放器。
 - 所有網頁及資源採相對路徑，支援 GitHub Pages 專案網址。解壓縮後將檔案直接放到儲存庫根目錄，勿再包一層資料夾；保留 .nojekyll 與整個 assets 資料夾。
 - 本包不含私人預覽的登入限制、任何憑證或 ChatGPT Sites 部署設定。GitHub Pages 上線後通常可公開瀏覽，公開前請確認簡報照片、影片及招生內容的授權及正確性。
+
+### 更新現有 GitHub Pages
+將解壓後的五個 HTML 檔、assets/js/config.js、assets/js/main.js（或整個網站）覆蓋上傳到原本 Pages 使用的分支及資料夾。等 GitHub Actions 的 Pages 部署成功，再按 Ctrl+F5 強制重新整理。不要只在本機改檔案。新版 HTML 已為 JavaScript 連結加入版本參數；若日後再次出現舊設定，請檢查部署分支、資料夾及瀏覽器快取。

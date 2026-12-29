@@ -13,45 +13,54 @@
     window.addEventListener("resize", () => { if (window.innerWidth > 980) close(); });
   }
 
-  function videoId(value) {
+  // The HTML iframe and watch link already work without JavaScript.
+  // Valid config entries override the embedded fallback; empty/invalid entries retain it.
+  function seconds(value) {
+    if (!value) return 0;
+    if (/^\d+$/.test(value)) return Number(value);
+    const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(value);
+    return m ? Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0) : 0;
+  }
+  function videoInfo(value) {
     const idPattern = /^[A-Za-z0-9_-]{11}$/;
-    if (typeof value !== "string") return "";
+    if (typeof value !== "string") return null;
     value = value.trim();
-    if (idPattern.test(value)) return value;
-    try {
-      const url = new URL(value);
-      if (!["https:", "http:"].includes(url.protocol)) return "";
-      const host = url.hostname.toLowerCase().replace(/^www\./, "");
-      let id = "";
-      if (host === "youtu.be") id = url.pathname.split("/")[1];
-      else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
-        id = url.pathname === "/watch" ? url.searchParams.get("v") :
-          /^\/(embed|shorts|live)\//.test(url.pathname) ? url.pathname.split("/")[2] : "";
-      }
-      return id && idPattern.test(id) ? id : "";
-    } catch { return ""; }
+    let id = "", start = 0;
+    if (idPattern.test(value)) id = value;
+    else {
+      try {
+        const url = new URL(value);
+        if (!["https:", "http:"].includes(url.protocol)) return null;
+        const host = url.hostname.toLowerCase().replace(/^www\./, "");
+        if (host === "youtu.be") id = url.pathname.split("/")[1];
+        else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
+          id = url.pathname === "/watch" ? url.searchParams.get("v") :
+            /^\/(embed|shorts|live)\//.test(url.pathname) ? url.pathname.split("/")[2] : "";
+        }
+        start = seconds(url.searchParams.get("start") || url.searchParams.get("t"));
+      } catch { return null; }
+    }
+    if (!id || !idPattern.test(id)) return null;
+    return {
+      id,
+      embed: "https://www.youtube-nocookie.com/embed/" + id + "?playsinline=1" + (start > 0 ? "&start=" + start : ""),
+      watch: "https://www.youtube.com/watch?v=" + id + (start > 0 ? "&t=" + start + "s" : "")
+    };
   }
   document.querySelectorAll("[data-video]").forEach((box) => {
     const entry = (window.HCU_VIDEOS || {})[box.dataset.video] || {};
-    const id = videoId(entry.url);
-    const title = box.querySelector(".video-title");
-    const hint = box.querySelector(".video-hint");
-    const button = box.querySelector(".video-action");
+    const iframe = box.querySelector("iframe");
     const link = box.parentElement.querySelector(".youtube-link");
-    if (!id) return;  // 保留預設佔位畫面
-    title.textContent = entry.title || "YouTube 影片";
-    hint.textContent = "點選播放後，才會載入 YouTube。";
-    button.hidden = false;
-    if (link) { link.href = "https://www.youtube.com/watch?v=" + id; link.hidden = false; }
-    button.addEventListener("click", () => {
-      const player = document.createElement("iframe");
-      player.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
-      player.title = entry.title || "YouTube 影片";
-      player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      player.referrerPolicy = "strict-origin-when-cross-origin";
-      player.allowFullscreen = true;
-      box.replaceChildren(player);
-      player.focus();
-    }, { once: true });
+    if (entry.disabled === true) {
+      if (iframe) iframe.remove();
+      box.textContent = "影片位置保留";
+      if (link) link.hidden = true;
+      return;
+    }
+    const info = videoInfo(entry.url);
+    if (!info || !iframe) return;
+    if (iframe.getAttribute("src") !== info.embed) iframe.setAttribute("src", info.embed);
+    if (entry.title) iframe.title = String(entry.title);
+    if (link) { link.href = info.watch; link.hidden = false; }
   });
 })();
