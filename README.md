@@ -53,9 +53,11 @@ home: { url: "https://www.youtube.com/watch?v=你的影片ID", title: "系所介
 
 ## 最新版說明
 
+- 2026-12-30：全站英文校系名加入 MASS COMMUNICATION；首頁介紹文字放大，並以四大學習方向對應的色塊凸顯重點。保留所有既有 YouTube 設定及備援影片。
+
 - 本 ZIP 以網站第 3 版為基礎，包含最新大眾傳播學系 Logo，並修正 YouTube 播放器。
 - 所有網頁及資源採相對路徑，支援 GitHub Pages 專案網址。解壓縮後將檔案直接放到儲存庫根目錄，勿再包一層資料夾；保留 .nojekyll 與整個 assets 資料夾。
 - 本包不含私人預覽的登入限制、任何憑證或 ChatGPT Sites 部署設定。GitHub Pages 上線後通常可公開瀏覽，公開前請確認簡報照片、影片及招生內容的授權及正確性。
 
 ### 更新現有 GitHub Pages
-將解壓後的五個 HTML 檔、assets/js/config.js、assets/js/main.js（或整個網站）覆蓋上傳到原本 Pages 使用的分支及資料夾。等 GitHub Actions 的 Pages 部署成功，再按 Ctrl+F5 強制重新整理。不要只在本機改檔案。新版 HTML 已為 JavaScript 連結加入版本參數；若日後再次出現舊設定，請檢查部署分支、資料夾及瀏覽器快取。
+將解壓後的五個 HTML 檔、assets/css/refresh.css、assets/js/config.js、assets/js/main.js（或整個網站）覆蓋上傳到原本 Pages 使用的分支及資料夾。等 GitHub Actions 的 Pages 部署成功，再按 Ctrl+F5 強制重新整理。不要只在本機改檔案。新版 HTML 已為 JavaScript 連結加入版本參數；若日後再次出現舊設定，請檢查部署分支、資料夾及瀏覽器快取。
