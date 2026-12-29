@@ -6,7 +6,7 @@
 window.HCU_VIDEOS = {
   home: { url: "https://www.youtube.com/watch?v=snLnz0cwcks", title: "玄奘大傳｜系所介紹" },
   film: { url: "https://www.youtube.com/watch?v=csQJh_oE2PE", title: "影視製作與行銷｜作品影片" },
-  live: { url: "", title: "直播與運動傳播｜實作紀錄" },
-  drone: { url: "", title: "無人機攝影｜飛行與空拍" },
-  tech: { url: "", title: "AI 與新科技｜虛擬製作" }
+  live: { url: "https://www.youtube.com/watch?v=mGhkPRV5kQo&t=1s", title: "直播與運動傳播｜實作紀錄" },
+  drone: { url: "https://www.youtube.com/watch?v=rk5BqpooatM", title: "無人機攝影｜飛行與空拍" },
+  tech: { url: "https://www.youtube.com/watch?v=TtfHe7Spb58", title: "AI 與新科技｜虛擬製作" }
 };
