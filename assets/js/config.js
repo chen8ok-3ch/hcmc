@@ -4,7 +4,7 @@
  * 留空 ("") 時，畫面會自動顯示「影片位置保留」。
  */
 window.HCU_VIDEOS = {
-  home: { url: "", title: "玄奘大傳｜系所介紹" },
+  home: { url: "https://www.youtube.com/watch?v=snLnz0cwcks", title: "玄奘大傳｜系所介紹" },
   film: { url: "https://www.youtube.com/watch?v=csQJh_oE2PE", title: "影視製作與行銷｜作品影片" },
   live: { url: "", title: "直播與運動傳播｜實作紀錄" },
   drone: { url: "", title: "無人機攝影｜飛行與空拍" },
